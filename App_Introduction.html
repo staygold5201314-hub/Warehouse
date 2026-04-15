@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Management System - Introduction</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Warehouse Management System - Introduction</h1>
+    
+    <div class="section">
+        <h2>(a) The Name of the App</h2>
+        <p><strong>Warehouse Management System</strong></p>
+        <p>The application is officially named "Warehouse Management System" (also referred to as "Warehouse System" in some interfaces). This web-based system is designed to streamline and automate warehouse operations, providing an efficient solution for managing inventory, stock tracking, and user access control.</p>
+    </div>
+    
+    <div class="section">
+        <h2>(b) The Objective of the App</h2>
+        <p>The primary objective of the Warehouse Management System is to provide a comprehensive digital solution for warehouse inventory management and operations. The system aims to:</p>
+        <ul>
+            <li><strong>Centralize Inventory Management:</strong> Enable efficient tracking and management of all warehouse stock items in a single, unified platform.</li>
+            <li><strong>Improve Operational Efficiency:</strong> Reduce manual paperwork and streamline stock management processes through automation and digitalization.</li>
+            <li><strong>Enhance Data Accuracy:</strong> Minimize human errors in inventory tracking by providing structured data entry and validation mechanisms.</li>
+            <li><strong>Facilitate Quick Access to Information:</strong> Provide instant access to stock information, including quantities, locations, and product details through an intuitive search and filtering system.</li>
+            <li><strong>Support Role-Based Access Control:</strong> Implement secure user management with distinct access levels for administrators and regular users, ensuring data security and appropriate access permissions.</li>
+            <li><strong>Enable Visual Stock Management:</strong> Support image uploads for stock items, allowing visual identification and better inventory management.</li>
+            <li><strong>Provide Real-Time Inventory Tracking:</strong> Offer up-to-date information on stock levels, locations (zones and racks), and product categories.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>(c) The Functionality of the App</h2>
+        <p>The Warehouse Management System provides a comprehensive set of functionalities organized into several key modules:</p>
+        
+        <h3>1. User Authentication and Management</h3>
+        <ul>
+            <li><strong>User Registration:</strong> New users can create accounts with username, full name, and password.</li>
+            <li><strong>Secure Login System:</strong> Password-protected authentication with session management and "Remember Me" functionality.</li>
+            <li><strong>Role-Based Access:</strong> Two user roles - Administrator and Regular User - with different permission levels.</li>
+            <li><strong>User Management (Admin Only):</strong> Administrators can view, edit, and delete user accounts, assign roles, and manage user permissions.</li>
+        </ul>
+        
+        <h3>2. Stock Management</h3>
+        <ul>
+            <li><strong>Add Stock Items:</strong> Create new inventory entries with product name, category, quantity, zone, rack location, and product images.</li>
+            <li><strong>Edit Stock Information:</strong> Update existing stock details including name, category, quantity, location, and images.</li>
+            <li><strong>Delete Stock Items:</strong> Remove stock entries from the system when items are no longer in inventory.</li>
+            <li><strong>Image Upload Support:</strong> Upload and manage product images in various formats (JPG, PNG, GIF, WebP, etc.) for visual identification.</li>
+            <li><strong>Stock Tracking:</strong> Track stock quantities, locations (zones and racks), and categories for organized warehouse management.</li>
+        </ul>
+        
+        <h3>3. Search and Filtering</h3>
+        <ul>
+            <li><strong>Advanced Search:</strong> Search stock items by name, category, zone, or rack location.</li>
+            <li><strong>Sorting Options:</strong> Sort stocks by various criteria including:
+                <ul>
+                    <li>Oldest Added (chronological order)</li>
+                    <li>Newest Added (reverse chronological order)</li>
+                    <li>A-Z (alphabetical order)</li>
+                    <li>Z-A (reverse alphabetical order)</li>
+                </ul>
+            </li>
+        </ul>
+        
+        <h3>4. Dashboard and Reporting</h3>
+        <ul>
+            <li><strong>Admin Dashboard:</strong> Comprehensive overview showing total users and total stocks count, with quick access to all management functions.</li>
+            <li><strong>User Dashboard:</strong> Read-only dashboard for regular users displaying total available stocks with search and view capabilities.</li>
+            <li><strong>Real-Time Statistics:</strong> Display current counts of users and stock items.</li>
+        </ul>
+        
+        <h3>5. Access Control and Security</h3>
+        <ul>
+            <li><strong>Session Management:</strong> Secure session handling to maintain user authentication state.</li>
+            <li><strong>Role-Based Permissions:</strong> Different access levels for administrators and regular users:
+                <ul>
+                    <li>Administrators: Full access to all features including stock management, user management, and system administration.</li>
+                    <li>Regular Users: Read-only access to view and search stock information.</li>
+                </ul>
+            </li>
+            <li><strong>Secure Logout:</strong> Proper session termination and cleanup on user logout.</li>
+        </ul>
+        
+        <h3>6. User Interface Features</h3>
+        <ul>
+            <li><strong>Modern Responsive Design:</strong> Clean, intuitive interface built with Bootstrap framework for optimal user experience.</li>
+            <li><strong>Sidebar Navigation:</strong> Easy navigation between different sections of the application.</li>
+            <li><strong>Alert System:</strong> Visual feedback for successful operations, errors, and warnings.</li>
+            <li><strong>User Manual Integration:</strong> Built-in help text and user guidance within the interface.</li>
+        </ul>
+        
+        <h3>7. Database Integration</h3>
+        <ul>
+            <li><strong>MySQL Database:</strong> Robust database backend for storing users, stocks, and system data.</li>
+            <li><strong>PDO Database Connection:</strong> Secure database interactions using prepared statements to prevent SQL injection.</li>
+            <li><strong>Data Persistence:</strong> Reliable storage and retrieval of all warehouse and user information.</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <p><strong>Summary:</strong> The Warehouse Management System is a comprehensive web-based application that digitizes and automates warehouse inventory management. It provides administrators with full control over stock and user management, while offering regular users a streamlined interface to search and view inventory information. The system's role-based access control, advanced search capabilities, and visual stock management features make it an effective solution for modern warehouse operations.</p>
+    </div>
+</body>
+</html>

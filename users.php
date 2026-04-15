@@ -19,6 +19,20 @@ $alertType = '';
 $editId = null;
 $editData = null;
 
+// Show alert from redirect result
+if (isset($_GET['status'])) {
+    if ($_GET['status'] === 'deleted') {
+        $alert = 'User deleted successfully';
+        $alertType = 'success';
+    } elseif ($_GET['status'] === 'notfound') {
+        $alert = 'User not found or already deleted';
+        $alertType = 'warning';
+    } elseif ($_GET['status'] === 'self_delete_blocked') {
+        $alert = 'You cannot delete your own account';
+        $alertType = 'danger';
+    }
+}
+
 // Handle Edit User
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['action'] == 'edit') {
     $username = trim($_POST['username'] ?? '');
@@ -65,13 +79,17 @@ if (isset($_GET['delete'])) {
         
         // Prevent deleting own account
         if ($id == $_SESSION['user_id']) {
-            $alert = 'You cannot delete your own account';
-            $alertType = 'danger';
+            header('Location: users.php?status=self_delete_blocked');
+            exit;
         } else {
             $stmt = $db->prepare("DELETE FROM users WHERE id = ?");
             $stmt->execute([$id]);
-            $alert = 'User deleted successfully';
-            $alertType = 'success';
+            if ($stmt->rowCount() > 0) {
+                header('Location: users.php?status=deleted');
+            } else {
+                header('Location: users.php?status=notfound');
+            }
+            exit;
         }
     } catch (PDOException $e) {
         $alert = 'Delete failed: ' . $e->getMessage();
@@ -393,8 +411,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <li>This page displays all users in the database, including yourself</li>
                 <li>Use the search bar to find specific users by username, full name, or role</li>
                 <li>Sort users by: Oldest Added, Newest Added, A-Z, or Z-A</li>
-                <li>Admin users can only be edited (not deleted)</li>
-                <li>Regular users can be edited and deleted</li>
+                <li>All users (including admin) can be edited and deleted by an admin</li>
                 <li>You cannot delete your own account</li>
             </ul>
         </div>
@@ -536,7 +553,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                                             <a href="?edit=<?php echo $user['id']; ?>" class="btn btn-sm btn-primary">
                                                 <i class="bi bi-pencil"></i> Edit
                                             </a>
-                                            <?php if ($user['role'] !== 'admin' && $user['id'] != $_SESSION['user_id']): ?>
+                                            <?php if ($user['id'] != $_SESSION['user_id']): ?>
                                                 <a href="?delete=<?php echo $user['id']; ?>" 
                                                    class="btn btn-sm btn-danger"
                                                    onclick="return confirm('Are you sure you want to delete this user?');">
